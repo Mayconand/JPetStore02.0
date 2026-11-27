@@ -29,6 +29,6 @@ public record PedidoResponse(
     }
 
     public record Pagamento(String forma, String status, BigDecimal valor, OffsetDateTime dataPagamento,
-                            String bandeira, String ultimosDigitos) {
+                            String bandeira, String ultimosDigitos, String dataValidade) {
     }
 }

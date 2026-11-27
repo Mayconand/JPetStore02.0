@@ -403,10 +403,16 @@
 
 .col-status {
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
+/* Selo do Figma: texto centralizado na caixa de 106 x 25 */
 .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   border: none;
   border-radius: 4px;
   width: 106px;
@@ -414,7 +420,25 @@
   font-size: 12px;
   font-weight: 500;
   color: white;
+}
+
+/* Selo clicável: avança o pedido para o próximo status */
+.status-badge-clicavel {
+  font-family: inherit;
   cursor: pointer;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-badge-clicavel:hover:not(:disabled),
+.status-badge-clicavel:focus-visible {
+  filter: brightness(0.93);
+  box-shadow: 0 0 0 2px rgba(85, 66, 56, 0.18);
+  outline: none;
+}
+
+.status-badge-clicavel:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .badge-preparacao {
@@ -539,8 +563,7 @@
 .adm-fluxo { max-width: 70rem; margin: 2rem auto; padding: 1.5rem; }
 .adm-fluxo form { display: grid; gap: 1rem; max-width: 24rem; }
 .adm-fluxo label { display: grid; gap: .4rem; margin-bottom: .75rem; }
-.adm-fluxo input, .adm-fluxo button, .col-status button { padding: .5rem; }
+.adm-fluxo input, .adm-fluxo button { padding: .5rem; }
 .adm-fluxo .status-table-wrapper { overflow-x: auto; }
 .adm-fluxo table { border-collapse: collapse; width: 100%; text-align: left; }
 .adm-fluxo th, .adm-fluxo td { padding: .7rem; border-bottom: 1px solid #ddd; }
-.col-status { display: flex; flex-wrap: wrap; gap: .4rem; }

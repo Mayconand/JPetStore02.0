@@ -21,7 +21,7 @@ export interface Pedido {
     /** Cópia do endereço no momento da compra (null em RETIRADA). */
     enderecoEntrega: DadosEndereco | null;
     enderecoCobranca: DadosEndereco | null;
-    pagamento: { forma: string; status: string; valor: number; dataPagamento: string; bandeira: string | null; ultimosDigitos: string | null } | null;
+    pagamento: { forma: string; status: string; valor: number; dataPagamento: string; bandeira: string | null; ultimosDigitos: string | null; dataValidade?: string | null } | null;
     cupom: string | null;
     valorItens: number;
     valorDesconto: number;

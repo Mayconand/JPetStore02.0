@@ -131,6 +131,12 @@ function DetailsPayment() {
                                         {t("Número do cartão:") + " "}<strong>•••• •••• •••• {pagamento.ultimosDigitos}</strong>
                                     </p>
 
+                                    {pagamento.dataValidade && (
+                                        <p>
+                                            {t("Data de validade:") + " "}<strong>{pagamento.dataValidade}</strong>
+                                        </p>
+                                    )}
+
                                 </div>
 
                             </div>

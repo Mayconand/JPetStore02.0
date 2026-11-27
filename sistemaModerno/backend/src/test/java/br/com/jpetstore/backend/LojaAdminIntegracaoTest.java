@@ -361,6 +361,30 @@ class LojaAdminIntegracaoTest {
             erro(enviar(put("/api/carrinho/cupom"), cliente.token(), Map.of("codigo", " ")), 400, "DADOS_INVALIDOS");
             enviar(put("/api/carrinho/cupom"), null, Map.of("codigo", codigo)).andExpect(status().isUnauthorized());
         }
+
+        @Test
+        void listaSomenteOsAtivosDentroDaValidade() throws Exception {
+            String ativo = novoCupom(15);
+            String vencido = novoCupom(10);
+            String desativado = novoCupom(5);
+            jdbc.update("update jpetstore.cupom set data_validade = current_date - 1 where codigo = ?", vencido);
+            jdbc.update("update jpetstore.cupom set ativo = false where codigo = ?", desativado);
+
+            JsonNode cupons = ok(get("/api/admin/cupons"), admin, null);
+
+            List<String> codigos = cupons.valueStream().map(c -> c.get("codigo").asString()).toList();
+            assertThat(codigos).contains(ativo).doesNotContain(vencido, desativado);
+            JsonNode linha = cupons.valueStream()
+                    .filter(c -> c.get("codigo").asString().equals(ativo)).findFirst().orElseThrow();
+            assertThat(linha.get("percentual").decimalValue()).isEqualByComparingTo("15");
+            assertThat(linha.get("dataValidade").asString()).isEqualTo(LocalDate.now().plusDays(10).toString());
+            assertThat(linha.get("id").asString()).isNotBlank();
+        }
+
+        @Test
+        void listarSomenteAdministrador() throws Exception {
+            somenteAdmin(get("/api/admin/cupons"), get("/api/admin/cupons"));
+        }
     }
 
     // ------------------------------------------------------------------ RF30

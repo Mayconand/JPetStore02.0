@@ -62,6 +62,7 @@ const traducoes: Record<string, readonly [string, string]> = {
     "Bandeira do cartão:": ["Card brand:","Marca de la tarjeta:"],
     "Nº": ["No.","N.º"],
     "Número do cartão:": ["Card number:","Número de tarjeta:"],
+    "Data de validade:": ["Expiration date:","Fecha de vencimiento:"],
     "Código": ["Code","Código"],
     "Código do pedido": ["Order number","Número de pedido"],
     "Como podemos ajudar?": ["How can we help?","¿Cómo podemos ayudarte?"],
@@ -368,6 +369,17 @@ const traducoes: Record<string, readonly [string, string]> = {
     "Este código de cupom já existe.": ["This coupon code already exists.","Este código de cupón ya existe."],
     "O status do pedido não permite esta alteração.": ["The order status does not allow this change.","El estado del pedido no permite este cambio."],
     "Produtos para {tipo}": ["Browse {tipo}", "Ver {tipo}"],
+    "Código do cupom:": ["Coupon code:","Código del cupón:"],
+    "Válido até:": ["Valid until:","Válido hasta:"],
+    "Desconto": ["Discount","Descuento"],
+    "Cupons ativos": ["Active coupons","Cupones activos"],
+    "Nenhum cupom ativo.": ["No active coupons.","No hay cupones activos."],
+    "Carregando cupons...": ["Loading coupons…","Cargando cupones…"],
+    "É o código que o cliente digita no carrinho.": ["This is the code the customer types in the cart.","Es el código que el cliente escribe en el carrito."],
+    "Criando...": ["Creating…","Creando…"],
+    "Já existe um cupom com esse código.": ["A coupon with this code already exists.","Ya existe un cupón con ese código."],
+    "1 cliente com pedidos": ["1 customer with orders","1 cliente con pedidos"],
+    "{quantidade} clientes com pedidos": ["{quantidade} customers with orders","{quantidade} clientes con pedidos"],
 };
 
 export default traducoes;

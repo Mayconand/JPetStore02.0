@@ -39,3 +39,17 @@ export async function alterarStatusPedido(id: string, status: "ENVIADO" | "ENTRE
 export async function criarCupom(codigo: string, percentual: number, dataValidade: string): Promise<void> {
     await api.post("/api/admin/cupons", { codigo, percentual, dataValidade });
 }
+
+export interface CupomAtivo {
+    id: string;
+    codigo: string;
+    percentual: number;
+    /** Data no formato AAAA-MM-DD. */
+    dataValidade: string;
+}
+
+/** RF29 — Cupons que ainda podem ser usados, do que vence antes ao último. */
+export async function listarCuponsAtivos(): Promise<CupomAtivo[]> {
+    const { data } = await api.get<CupomAtivo[]>("/api/admin/cupons");
+    return data;
+}

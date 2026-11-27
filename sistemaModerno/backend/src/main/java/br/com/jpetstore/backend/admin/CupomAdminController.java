@@ -14,6 +14,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,6 +42,15 @@ public class CupomAdminController {
             @NotBlank @Size(max = 64) String codigo,
             @NotNull @DecimalMin("0.01") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal percentual,
             @NotNull LocalDate dataValidade) { }
+
+    public record CupomAtivo(UUID id, String codigo, BigDecimal percentual, LocalDate dataValidade) { }
+
+    /** RF29 — Cupons que ainda podem ser usados (ativos e dentro da validade), do que vence antes ao último. */
+    @GetMapping
+    public List<CupomAtivo> listarAtivos(@AuthenticationPrincipal Jwt jwt) {
+        admins.verificarAcesso(UsuarioAutenticado.id(jwt));
+        return List.of(banco.json("jpetstore.fn_listar_cupons_ativos()", CupomAtivo[].class));
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

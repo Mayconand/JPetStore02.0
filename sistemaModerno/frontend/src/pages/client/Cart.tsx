@@ -99,11 +99,13 @@ function Cart() {
 
             <header className="headerClient">
 
-                <img
-                    src={logo}
-                    alt="Logo JPetStore"
-                    className="logo"
-                />
+                <Link to="/HomeClient" className="logoLink">
+                    <img
+                        src={logo}
+                        alt="Logo JPetStore"
+                        className="logo"
+                    />
+                </Link>
 
                 <nav className="headerNav">
 

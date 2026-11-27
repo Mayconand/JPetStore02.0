@@ -419,13 +419,22 @@ function DashboardAdm() {
                   <span className="col-horario">{pedido.horario}</span>
                   <span className="col-cliente">{pedido.cliente}</span>
                   <div className="col-status">
-                    <span className={`status-badge ${getStatusClass(pedido.status)}`}>
-                      {t(STATUS[pedido.status])}
-                    </span>
-                    {(pedido.status === "PAGO" || pedido.status === "ENVIADO") && (
-                      <button type="button" disabled={alterando !== null} onClick={() => avancarPedido(pedido)}>
-                        {pedido.status === "PAGO" ? t("Marcar como enviado") : t("Marcar como entregue")}
+                    {/* Clicar no selo avança o pedido: Preparação → Enviado → Entregue */}
+                    {pedido.status === "PAGO" || pedido.status === "ENVIADO" ? (
+                      <button
+                        type="button"
+                        className={`status-badge status-badge-clicavel ${getStatusClass(pedido.status)}`}
+                        title={pedido.status === "PAGO" ? t("Marcar como enviado") : t("Marcar como entregue")}
+                        aria-label={`${t(STATUS[pedido.status])}: ${pedido.status === "PAGO" ? t("Marcar como enviado") : t("Marcar como entregue")}`}
+                        disabled={alterando !== null}
+                        onClick={() => avancarPedido(pedido)}
+                      >
+                        {t(STATUS[pedido.status])}
                       </button>
+                    ) : (
+                      <span className={`status-badge ${getStatusClass(pedido.status)}`}>
+                        {t(STATUS[pedido.status])}
+                      </span>
                     )}
                   </div>
                 </div>
