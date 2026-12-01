@@ -29,6 +29,7 @@ import { excluirFavorito, incluirFavorito, listarFavoritos, type Favorito } from
 import { mensagemDeErro, obterSessao } from "../../services/api";
 import { useAdicionarAoCarrinho } from "../../hooks/useAdicionarAoCarrinho";
 import { useRacasDoCatalogo } from "../../hooks/useRacasDoCatalogo";
+import TagsAnimal from "../../components/client/TagsAnimal";
 
 const ROTULO_DA_RACA = {
     Cachorro: "Raça",
@@ -172,7 +173,7 @@ function HomeClient() {
 
     return (
 
-        <div className="container">
+        <div className="container homeClientPage">
 
             <header className="headerClient">
 
@@ -304,31 +305,7 @@ function HomeClient() {
 
                                     </div>
 
-                                    <div className="petTags">
-
-                                        <span className="tagTitle">
-                                            {t("TAGs:")}
-                                        </span>
-
-                                        <div className="tags">
-
-                                            {pet.tags.map((tag, index) => (
-                                                <span
-                                                    className="tag"
-                                                    key={index}
-                                                    title={tag}
-                                                />
-                                            ))}
-
-                                        </div>
-
-                                        <div className="tags tagsSecondary">
-                                            <span />
-                                            <span />
-                                            <span />
-                                        </div>
-
-                                    </div>
+                                    <TagsAnimal tags={pet.tags} />
 
                                     <div className="petActions">
 
@@ -594,9 +571,16 @@ function HomeClient() {
                             referrerPolicy="no-referrer"
                             srcDoc={`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>body{margin:0;font:16px system-ui;overflow-wrap:anywhere;color:#fff}</style>${rodape.conteudoHtml}`}
                         /> : <p>{t("Encontre seu companheiro ideal e descubra o amor que só um pet pode oferecer.")}</p>}
-                        <Link to="/cadastroUser" className="btnCadastro">
-                            {t("Cadastre-se")}
-                        </Link>
+                        {/* Quem já está logado não precisa se cadastrar: o botão leva ao catálogo */}
+                        {usuarioId ? (
+                            <Link to="/Products" className="btnCadastro">
+                                {t("Ver todos os pets")}
+                            </Link>
+                        ) : (
+                            <Link to="/CadastroUser" className="btnCadastro">
+                                {t("Cadastre-se")}
+                            </Link>
+                        )}
                     </div>
 
                     <nav className="footerLinks" aria-label={t("Rodapé")}>

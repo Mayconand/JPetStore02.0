@@ -20,6 +20,22 @@ body {
     flex-direction: column;
 }
 
+/*
+ * O CSS de outras telas (global) centraliza os filhos de .container; sem isto o <main>
+ * desta tela cresce até a largura do título e da faixa de imagens e cria rolagem horizontal.
+ */
+.homeClientPage > main {
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.homeClientPage > main > section {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
 
 .headerClient {
     width: 100%;
@@ -336,6 +352,26 @@ main {
 
 footer {
     width: 100%;
+}
+
+/* Faixa de categorias: as fotos dividem a largura da tela, com a mesma altura */
+.homeClientPage .presentationImage {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+}
+
+.homeClientPage .presentationImage a {
+    flex: 1 1 0;
+    min-width: 0;
+    display: block;
+}
+
+.homeClientPage .presentationImage img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 34vw, 427px);
+    object-fit: cover;
 }
 
 .presentationImage img:hover {
@@ -881,6 +917,28 @@ footer .footerLinks a{
     text-decoration: none;
     color: #555;
     font-size: 14px;
+}
+
+/* Celular: logo e links empilhados; os links quebram linha em vez de passar da tela */
+@media (max-width: 700px) {
+    footer {
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px 6%;
+        box-sizing: border-box;
+    }
+
+    footer .footerInfo,
+    footer .footerLinks {
+        margin: 0;
+        width: 100%;
+    }
+
+    footer .footerLinks {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px 16px;
+    }
 }
 
 @media (max-width: 600px) {

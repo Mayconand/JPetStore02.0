@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { cancelarPedido, type Pedido } from "../../services/pedidos";
 import { mensagemDeErro, naoAutenticado } from "../../services/api";
+import "./AcoesPedido.css";
 
 export default function AcoesPedido({ pedido, atualizar }: { pedido: Pedido; atualizar: (pedido: Pedido) => void }) {
     const navigate = useNavigate();
@@ -27,8 +28,10 @@ export default function AcoesPedido({ pedido, atualizar }: { pedido: Pedido; atu
 
     return (
         <div className="acoesPedido">
-            {pendente && !cancelando && <Link to={"/AdressPayment?pedidoId=" + pedido.id}>{t("Continuar pagamento")}</Link>}
-            <button type="button" disabled={cancelando} onClick={cancelar}>{t("Cancelar pedido")}</button>
+            {pendente && !cancelando && <Link to={"/AdressPayment?pedidoId=" + pedido.id} className="acaoContinuar">{t("Continuar pagamento")}</Link>}
+            <button type="button" className="acaoCancelar" disabled={cancelando} onClick={cancelar}>
+                {cancelando ? t("Cancelando...") : t("Cancelar pedido")}
+            </button>
             {erro && <p role="alert">{t(erro)}</p>}
         </div>
     );

@@ -17,6 +17,7 @@ import type { CardPet } from "../../services/animais";
 import { mensagemDeErro } from "../../services/api";
 import { useAdicionarAoCarrinho } from "../../hooks/useAdicionarAoCarrinho";
 import { useRacasDoCatalogo } from "../../hooks/useRacasDoCatalogo";
+import TagsAnimal from "../../components/client/TagsAnimal";
 
 
 type Pet = CardPet;
@@ -301,31 +302,7 @@ function Catalogo() {
 
                                         </div>
 
-                                        <div className="petTags">
-
-                                            <span className="tagTitle">
-                                                {t("TAGs:")}
-                                            </span>
-
-                                            <div className="tags">
-
-                                                {pet.tags.map((tag, index) => (
-                                                    <span
-                                                        className="tag"
-                                                        key={index}
-                                                        title={tag}
-                                                    />
-                                                ))}
-
-                                            </div>
-
-                                            <div className="tags tagsSecondary">
-                                                <span />
-                                                <span />
-                                                <span />
-                                            </div>
-
-                                        </div>
+                                        <TagsAnimal tags={pet.tags} />
 
                                         <div className="petActions">
 

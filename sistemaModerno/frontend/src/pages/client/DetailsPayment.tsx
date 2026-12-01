@@ -30,15 +30,7 @@ function DetailsPayment() {
             .catch(e=>{if(ativo){if(naoAutenticado(e))navigate("/login");else setAviso(mensagemDeErro(e));}});
         return ()=>{ativo=false;};
     },[id,navigate]);
-    if(!pedido)return <div className="container"><p role="status">{aviso||t("Carregando pedido...")}</p><Link to="/Orders">{t("Voltar aos pedidos")}</Link></div>;
-    const cobranca=pedido.enderecoCobranca, entrega=pedido.enderecoEntrega;
-    const pagamento=pedido.pagamento;
-
-    return (
-
-        <div className="container detailsPaymentPage">
-
-
+    const cabecalho=(
             <header className="headerClient">
 
                 <Link to="/HomeClient" className="logoLink">
@@ -83,6 +75,28 @@ function DetailsPayment() {
                 </nav>
 
             </header>
+    );
+    if(!pedido)return (
+        <div className="container detailsPaymentPage">
+            {cabecalho}
+            <main className="DetailsMain">
+                <section className="detailsCard detailsCarregando">
+                    {!aviso && <span className="detailsSpinner" aria-hidden="true" />}
+                    <p role={aviso?"alert":"status"}>{aviso?t(aviso):t("Carregando pedido...")}</p>
+                    <Link to="/Orders" className="detailsVoltar">{t("Voltar aos pedidos")}</Link>
+                </section>
+            </main>
+        </div>
+    );
+    const cobranca=pedido.enderecoCobranca, entrega=pedido.enderecoEntrega;
+    const pagamento=pedido.pagamento;
+
+    return (
+
+        <div className="container detailsPaymentPage">
+
+
+            {cabecalho}
 
 
 

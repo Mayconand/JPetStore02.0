@@ -43,6 +43,8 @@ const traducoes: Record<string, readonly [string, string]> = {
     "Cadastro reptil": ["Register reptile","Registrar reptil"],
     "Cancelar": ["Cancel","Cancelar"],
     "Cancelar pedido": ["Cancel order","Cancelar pedido"],
+    "Cancelando...": ["Cancelling...","Cancelando..."],
+    "Ver todos os pets": ["See all pets","Ver todas las mascotas"],
     "Carregando animais...": ["Loading animals…","Cargando animales…"],
     "Carregando clientes...": ["Loading customers…","Cargando clientes…"],
     "Carregando perfil...": ["Loading profile…","Cargando perfil…"],

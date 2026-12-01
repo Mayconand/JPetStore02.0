@@ -1,0 +1,58 @@
+/* Ações do pedido (Meus pedidos e Detalhes do pedido) */
+.acoesPedido {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0.75rem 0;
+}
+
+.acoesPedido .acaoContinuar,
+.acoesPedido .acaoCancelar {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acoesPedido .acaoContinuar {
+    border: none;
+    background-color: #9ac34d;
+    color: white;
+}
+
+.acoesPedido .acaoContinuar:hover {
+    background-color: #83ae38;
+}
+
+/* Cancelar: contorno vermelho suave, preenche ao passar o mouse */
+.acoesPedido .acaoCancelar {
+    border: 1px solid #e3a5a5;
+    background-color: white;
+    color: #b33a3a;
+}
+
+.acoesPedido .acaoCancelar:hover:not(:disabled) {
+    background-color: #fdecec;
+    border-color: #d98080;
+}
+
+.acoesPedido .acaoCancelar:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.acoesPedido p {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 12px;
+    color: #b33a3a;
+}
